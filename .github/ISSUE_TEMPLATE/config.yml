@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage Questions & Discussions
+    url: https://github.com/adarshvishalff15/repo-contributor-readiness-vscode/discussions
+    about: Ask usage questions or discuss new rule proposals.

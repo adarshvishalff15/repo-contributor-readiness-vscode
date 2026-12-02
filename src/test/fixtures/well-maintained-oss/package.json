@@ -1,0 +1,14 @@
+{
+  "name": "well-maintained-oss-fixture",
+  "version": "1.0.0",
+  "bin": {
+    "oss-fixture": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+coverage/
+.vscode-test/
+.gradle/
+bin/
+build/
+__pycache__/
+.pytest_cache/
+*.class
+*.vsix
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

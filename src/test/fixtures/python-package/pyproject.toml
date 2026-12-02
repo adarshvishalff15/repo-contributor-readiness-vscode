@@ -1,0 +1,7 @@
+[project]
+name = "sample-py-pkg"
+version = "0.1.0"
+description = "Sample Python package fixture"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

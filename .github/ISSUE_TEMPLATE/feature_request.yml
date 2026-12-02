@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new audit rule, ecosystem detector, or starter template
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Problem or use case
+      description: Explain what contributor-readiness signal or workflow improvement is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the rule logic, heuristic weights, or template behavior without breaking local-only safety.
+    validations:
+      required: true

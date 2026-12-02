@@ -1,0 +1,250 @@
+{
+  "name": "repo-contributor-readiness",
+  "displayName": "RepoReady (Contributor Readiness)",
+  "description": "Local-first VS Code extension that audits repositories for open-source contributor readiness and safely previews/generates starter documentation and community templates.",
+  "version": "0.1.0",
+  "publisher": "adarshvishal",
+  "author": {
+    "name": "Adarsh Vishal",
+    "email": "adarshvishal18@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adarshvishalff15/repo-contributor-readiness-vscode.git"
+  },
+  "homepage": "https://github.com/adarshvishalff15/repo-contributor-readiness-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/adarshvishalff15/repo-contributor-readiness-vscode/issues"
+  },
+  "icon": "resources/icons/repoready-icon.png",
+  "keywords": [
+    "open-source",
+    "contributor",
+    "readiness",
+    "audit",
+    "contributing",
+    "security",
+    "repository-maintenance"
+  ],
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "repoready",
+          "title": "RepoReady",
+          "icon": "resources/icons/repoready-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "repoready": [
+        {
+          "id": "repoready.auditView",
+          "name": "Repository Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "repoready.auditWorkspace",
+        "title": "RepoReady: Audit Workspace",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "repoready.refreshAudit",
+        "title": "RepoReady: Refresh Audit",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "repoready.generateMissingFiles",
+        "title": "RepoReady: Generate Missing Files",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "repoready.openAuditReport",
+        "title": "RepoReady: Open Audit Report",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "repoready.exportMarkdownReport",
+        "title": "RepoReady: Export Markdown Report",
+        "icon": "$(export)"
+      },
+      {
+        "command": "repoready.toggleGrouping",
+        "title": "RepoReady: Toggle Findings Grouping",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "repoready.generateForFinding",
+        "title": "Generate File from Template",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "repoready.openFindingLocation",
+        "title": "Open Finding Location"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "repoready.refreshAudit",
+          "when": "view == repoready.auditView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "repoready.generateMissingFiles",
+          "when": "view == repoready.auditView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "repoready.openAuditReport",
+          "when": "view == repoready.auditView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "repoready.exportMarkdownReport",
+          "when": "view == repoready.auditView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "repoready.toggleGrouping",
+          "when": "view == repoready.auditView",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "repoready.generateForFinding",
+          "when": "view == repoready.auditView && viewItem == findingScaffoldable",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RepoReady",
+      "properties": {
+        "repoready.excludedDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build",
+            "out",
+            "coverage",
+            "vendor",
+            ".venv",
+            "venv",
+            "__pycache__",
+            ".pytest_cache",
+            ".mypy_cache",
+            ".gradle",
+            "target",
+            "bin",
+            "obj",
+            ".dart_tool",
+            ".next",
+            ".nuxt",
+            ".cache",
+            ".turbo"
+          ],
+          "description": "Directory names excluded from repository scanning."
+        },
+        "repoready.includeOptionalChecks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include optional community and ecosystem checks such as ACCESSIBILITY.md, FUNDING.yml, and Discussions guidance."
+        },
+        "repoready.autoRefreshOnFileChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh the repository audit when relevant documentation or configuration files change."
+        },
+        "repoready.maxDirectoryEntries": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 200,
+          "maximum": 100000,
+          "description": "Maximum number of entries inspected per workspace folder to keep scans fast on large repositories."
+        },
+        "repoready.scoringWeights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "documentation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "communityGuidance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "contributorExperience": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "maintenanceAutomation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "repositoryHygiene": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "default": {
+            "documentation": 25,
+            "communityGuidance": 25,
+            "contributorExperience": 20,
+            "maintenanceAutomation": 15,
+            "repositoryHygiene": 15
+          },
+          "description": "Category weights used to compute the 0-100 RepoReady heuristic score (normalized automatically if totals differ from 100)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "build": "node esbuild.config.mjs --production",
+    "build:dev": "node esbuild.config.mjs",
+    "compile:tests": "tsc -p tsconfig.tests.json",
+    "test:unit": "vitest run",
+    "test:integration": "node out/test/integration/runTest.js",
+    "test": "npm run typecheck && npm run lint && npm run test:unit",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
